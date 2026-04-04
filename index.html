@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Податкова Система | Класифікація</title>
+    <title>Податкова Система | Ігор Прайс 2026</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     
     <style>
@@ -15,80 +15,81 @@
             --border: rgba(255, 255, 255, 0.1);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         html { scroll-behavior: smooth; scroll-snap-type: y mandatory; background: var(--bg); }
         body { font-family: 'Plus Jakarta Sans', sans-serif; color: #fff; overflow-x: hidden; }
 
-        /* Фонове світіння */
         .glow-bg {
             position: fixed; inset: 0; z-index: -1;
             background: radial-gradient(circle at 15% 15%, #1e3a8a 0%, transparent 35%),
                         radial-gradient(circle at 85% 85%, #4338ca 0%, transparent 35%);
-            opacity: 0.5;
+            opacity: 0.4;
         }
 
-        /* Хедер по розділах */
+        /* Навігація */
         nav {
-            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
-            z-index: 1000; background: rgba(3, 7, 18, 0.8); backdrop-filter: blur(20px);
+            position: fixed; top: 15px; left: 50%; transform: translateX(-50%);
+            z-index: 1000; background: rgba(3, 7, 18, 0.85); backdrop-filter: blur(10px);
             border: 1px solid var(--border); border-radius: 100px; padding: 5px;
-            display: flex; gap: 2px; width: max-content; max-width: 95%; overflow-x: auto;
+            display: flex; gap: 2px; width: 92%; max-width: 550px; overflow-x: auto; scrollbar-width: none;
         }
         nav::-webkit-scrollbar { display: none; }
         nav a {
             text-decoration: none; color: #64748b; font-size: 10px; font-weight: 800;
-            padding: 10px 15px; border-radius: 100px; transition: 0.4s; text-transform: uppercase; white-space: nowrap;
+            padding: 10px 15px; border-radius: 100px; transition: 0.3s; text-transform: uppercase; white-space: nowrap;
         }
         nav a.active { background: #fff; color: #000; box-shadow: 0 0 15px rgba(255,255,255,0.2); }
 
         section {
-            height: 100vh; display: flex; align-items: center; justify-content: center;
-            scroll-snap-align: center; padding: 20px; padding-top: 80px;
+            height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center;
+            scroll-snap-align: center; padding: 20px;
         }
 
         .container {
-            width: 100%; max-width: 1200px; height: 80vh;
+            width: 100%; max-width: 1100px; height: 85vh; height: 85dvh;
             background: var(--glass); border: 1px solid var(--border); border-radius: 40px;
-            padding: 40px; position: relative; overflow: hidden;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            opacity: 0; transform: translateY(40px); transition: 1s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 40px; position: relative; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; /* ЦЕНТРУВАННЯ */
+            opacity: 0; transform: translateY(30px); transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow-y: auto; scrollbar-width: none;
         }
+        .container::-webkit-scrollbar { display: none; }
         .container.visible { opacity: 1; transform: translateY(0); }
 
-        /* Вступний слайд */
-        .hero-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(3rem, 10vw, 6rem); line-height: 0.85; text-align: center; margin-bottom: 20px; }
-        .hero-sub { color: var(--p); text-transform: uppercase; letter-spacing: 5px; font-weight: 800; font-size: 0.8rem; margin-bottom: 10px; }
+        .hero-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.2rem, 8vw, 5rem); line-height: 0.9; text-align: center; margin-bottom: 20px; }
+        .hero-sub { color: var(--p); text-transform: uppercase; letter-spacing: 4px; font-weight: 800; font-size: 0.75rem; margin-bottom: 10px; }
 
-        /* Схематичні гілки */
-        .node-main { background: var(--accent); color: #000; padding: 15px 30px; border-radius: 15px; font-weight: 800; z-index: 5; position: relative; }
-        .branch-container { display: flex; width: 100%; justify-content: space-between; margin-top: 60px; position: relative; }
-        .branch-line-v { position: absolute; top: -60px; left: 50%; width: 2px; height: 60px; background: var(--border); }
-        .branch-line-h { position: absolute; top: 0; left: 25%; right: 25%; height: 2px; background: var(--border); }
+        .node-main { 
+            background: var(--accent); color: #000; padding: 12px 25px; border-radius: 15px; 
+            font-weight: 800; margin-bottom: 30px; text-align: center; text-transform: uppercase;
+            font-size: 0.9rem; letter-spacing: 1px; flex-shrink: 0;
+        }
+
+        .branch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; width: 100%; }
 
         .side-card {
-            width: 45%; background: rgba(255,255,255,0.02); border: 1px solid var(--border);
-            padding: 25px; border-radius: 25px; transition: 0.5s; opacity: 0;
+            background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+            padding: 25px; border-radius: 25px; transition: 0.4s;
         }
-        .container.visible .side-card.left { opacity: 1; transform: translateX(0); }
-        .container.visible .side-card.right { opacity: 1; transform: translateX(0); }
-        .side-card.left { transform: translateX(-40px); }
-        .side-card.right { transform: translateX(40px); }
         .side-card:hover { border-color: var(--p); background: rgba(56, 189, 248, 0.05); }
-
         .card-tag { font-size: 0.7rem; color: var(--p); font-weight: 800; margin-bottom: 10px; display: block; }
+        .side-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+        .side-card p { font-size: 0.85rem; color: #94a3b8; line-height: 1.5; }
 
-        /* Спеціальна секція для Об'єктів (Grid) */
-        .obj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; width: 100%; margin-top: 30px; }
-        .obj-item { background: var(--glass); border: 1px solid var(--border); padding: 20px; border-radius: 20px; text-align: center; }
+        .obj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; }
+        .obj-item { 
+            background: var(--glass); border: 1px solid var(--border); 
+            padding: 20px; border-radius: 22px; text-align: center;
+        }
 
-        /* Мобільна адаптація */
+        .rates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }
+
         @media (max-width: 768px) {
-            .container { height: auto; max-height: none; padding: 30px 20px; }
-            section { height: auto; min-height: 100vh; scroll-snap-align: start; }
-            .branch-container { flex-direction: column; gap: 20px; }
-            .side-card { width: 100%; }
-            .branch-line-h, .branch-line-v { display: none; }
-            .hero-title { font-size: 3.5rem; }
+            .branch-grid, .rates-grid { grid-template-columns: 1fr; }
+            .container { padding: 30px 20px; }
+            .hero-title { font-size: 2.8rem; }
+            .node-main { font-size: 0.8rem; margin-bottom: 20px; }
+            .side-card { padding: 20px; }
         }
     </style>
 </head>
@@ -102,41 +103,33 @@
     <a href="#levels">Рівні</a>
     <a href="#objects">Об'єкти</a>
     <a href="#rates">Ставки</a>
+    <a href="#forms">Форми</a>
     <a href="#final">Висновок</a>
 </nav>
 
 <section id="intro">
     <div class="container visible">
         <span class="hero-sub">Ihor Prais Project 2026</span>
-        <h1 class="hero-title"><span style="color:var(--accent)">Основні критерії класифікації податків</span></h1>
-        <p style="max-width: 600px; text-align: center; color: #94a3b8; line-height: 1.6;">
-            Податки — головний інструмент формування доходів держави та регулювання економічних процесів. 
-            Розуміння критеріїв класифікації дозволяє систематизувати податкову політику.
+        <h1 class="hero-title">Критерії <br><span style="color:var(--accent)">Класифікації</span></h1>
+        <p style="max-width: 550px; text-align: center; color: #94a3b8; line-height: 1.6; margin-top: 20px;">
+            Податки — головний інструмент формування доходів держави та регулювання економічних процесів. Розуміння їх класифікації дозволяє системно поглянути на фінансову політику.
         </p>
     </div>
 </section>
 
 <section id="methods">
     <div class="container">
-        <div class="node-main">За способом стягнення</div>
-        <div class="branch-container">
-            <div class="branch-line-v"></div>
-            <div class="branch-line-h"></div>
-            <div class="side-card left">
-                <span class="card-tag">01 / ПРЯМІ</span>
+        <div class="node-main">1. За способом стягнення</div>
+        <div class="branch-grid">
+            <div class="side-card">
+                <span class="card-tag">ПРЯМІ</span>
                 <h3>Безпосередня сплата</h3>
-                <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 10px;">
-                    Сплачуються з доходів або майна платника. <br>
-                    <b>Приклади:</b> ПДФО, податок на прибуток, майно.
-                </p>
+                <p>Сплачуються з доходів або майна платника. <br><b>Приклади:</b> ПДФО, майно.</p>
             </div>
-            <div class="side-card right">
-                <span class="card-tag">02 / НЕПРЯМІ</span>
+            <div class="side-card">
+                <span class="card-tag">НЕПРЯМІ</span>
                 <h3>Через споживання</h3>
-                <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 10px;">
-                    Включаються у ціну товарів чи послуг. <br>
-                    <b>Приклади:</b> ПДВ, акциз, мито.
-                </p>
+                <p>Включаються у ціну товарів чи послуг. Сплачує споживач. <br><b>Приклади:</b> ПДВ, акциз.</p>
             </div>
         </div>
     </div>
@@ -144,19 +137,17 @@
 
 <section id="levels">
     <div class="container">
-        <div class="node-main" style="background: var(--p)">За рівнем влади</div>
-        <div class="branch-container">
-            <div class="branch-line-v"></div>
-            <div class="branch-line-h"></div>
-            <div class="side-card left">
-                <span class="card-tag">ЦЕНТРАЛЬНІ</span>
+        <div class="node-main" style="background: var(--p)">2. За рівнем влади</div>
+        <div class="branch-grid">
+            <div class="side-card">
+                <span class="card-tag">ДЕРЖАВНІ</span>
                 <h3>Загальнодержавні</h3>
-                <p style="font-size: 0.9rem; color: #94a3b8;">Діють на всій території країни. Встановлюються ВРУ.</p>
+                <p>Діють на всій території країни. Встановлюються ВРУ (ПДВ, податок на прибуток).</p>
             </div>
-            <div class="side-card right">
+            <div class="side-card">
                 <span class="card-tag">ЛОКАЛЬНІ</span>
                 <h3>Місцеві</h3>
-                <p style="font-size: 0.9rem; color: #94a3b8;">Запроваджуються органами місцевого самоврядування (Плата за землю).</p>
+                <p>Запроваджуються громадами для власних потреб (Плата за землю, турзбір).</p>
             </div>
         </div>
     </div>
@@ -164,31 +155,47 @@
 
 <section id="objects">
     <div class="container">
-        <h2 style="font-family:'Space Grotesk'; font-size: 2.5rem;">Об'єкт оподаткування</h2>
+        <div class="node-main" style="background: #fff; color: #000">3. За об’єктом оподаткування</div>
         <div class="obj-grid">
-            <div class="obj-item"><h4>💰 Доходи</h4><p style="font-size: 0.8rem; color: #94a3b8;">Зарплата, прибуток</p></div>
-            <div class="obj-item"><h4>🏠 Майно</h4><p style="font-size: 0.8rem; color: #94a3b8;">Нерухомість, авто</p></div>
-            <div class="obj-item"><h4>🛒 Споживання</h4><p style="font-size: 0.8rem; color: #94a3b8;">Товари та послуги</p></div>
-            <div class="obj-item"><h4>📑 Операції</h4><p style="font-size: 0.8rem; color: #94a3b8;">Митні дії, акцизи</p></div>
+            <div class="obj-item"><h4>💰 Доходи</h4><p style="font-size: 0.75rem; color: #94a3b8;">Зарплата, прибуток</p></div>
+            <div class="obj-item"><h4>🏠 Майно</h4><p style="font-size: 0.75rem; color: #94a3b8;">Нерухомість, авто</p></div>
+            <div class="obj-item"><h4>🛒 Споживання</h4><p style="font-size: 0.75rem; color: #94a3b8;">Товари та послуги</p></div>
+            <div class="obj-item"><h4>📑 Операції</h4><p style="font-size: 0.75rem; color: #94a3b8;">Митні дії, акцизи</p></div>
         </div>
     </div>
 </section>
 
 <section id="rates">
     <div class="container">
-        <div class="node-main" style="background:#fff; color:#000">Метод визначення ставки</div>
-        <div style="display:flex; gap:15px; width:100%; margin-top:40px;">
-            <div class="side-card left" style="flex:1; opacity:1; transform:none;">
+        <div class="node-main">4. За способом визначення ставки</div>
+        <div class="rates-grid">
+            <div class="side-card">
                 <h4 style="color:var(--p)">Пропорційні</h4>
-                <p style="font-size:0.8rem;">Ставка єдина для всіх доходів.</p>
+                <p style="font-size:0.8rem; margin-top:10px;">Ставка єдина для всіх незалежно від доходу.</p>
             </div>
-            <div class="side-card" style="flex:1; opacity:1; transform:none; border-color: var(--accent);">
+            <div class="side-card" style="border-color: var(--accent);">
                 <h4 style="color:var(--accent)">Прогресивні</h4>
-                <p style="font-size:0.8rem;">Росте разом із доходом.</p>
+                <p style="font-size:0.8rem; margin-top:10px;">Ставка зростає разом із збільшенням доходу.</p>
             </div>
-            <div class="side-card right" style="flex:1; opacity:1; transform:none;">
+            <div class="side-card">
                 <h4 style="color:#f87171">Регресивні</h4>
-                <p style="font-size:0.8rem;">Зменшується при рості доходу.</p>
+                <p style="font-size:0.8rem; margin-top:10px;">Ставка зменшується при зростанні доходу.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="forms">
+    <div class="container">
+        <div class="node-main" style="background: #a855f7; color: #fff;">5. За формою сплати</div>
+        <div class="branch-grid">
+            <div class="side-card">
+                <h3>Грошові</h3>
+                <p>Основна форма сплати у валюті держави. Сучасний стандарт.</p>
+            </div>
+            <div class="side-card">
+                <h3>Натуральні</h3>
+                <p>Історична форма (продукцією). Сьогодні майже не застосовуються.</p>
             </div>
         </div>
     </div>
@@ -197,8 +204,8 @@
 <section id="final">
     <div class="container" style="text-align: center; border-color: var(--accent);">
         <h2 style="color:var(--accent); font-family:'Space Grotesk'; font-size: 3rem;">ВИСНОВОК</h2>
-        <p style="max-width: 700px; margin-top: 20px; color: #94a3b8;">
-            Класифікація податків дозволяє зрозуміти їхню роль у фінансовій системі. Прямі податки забезпечують контроль, непрямі — зручність. Системність є ключем до ефективної податкової політики.
+        <p style="max-width: 650px; margin-top: 20px; color: #94a3b8; line-height: 1.6;">
+            Класифікація податків дозволяє зрозуміти їхню роль у фінансовій системі. Системність є ключем до ефективної податкової політики Держави.
         </p>
         <div style="margin-top: 50px; font-size: 0.7rem; letter-spacing: 3px; opacity: 0.5;">
             ДЕРЖАВНИЙ ПОДАТКОВИЙ УНІВЕРСИТЕТ • ІРПІНЬ • 2026
@@ -213,11 +220,14 @@
                 entry.target.querySelector('.container').classList.add('visible');
                 document.querySelectorAll('nav a').forEach(a => {
                     a.classList.remove('active');
-                    if(a.getAttribute('href') === '#' + entry.target.id) a.classList.add('active');
+                    if(a.getAttribute('href') === '#' + entry.target.id) {
+                        a.classList.add('active');
+                        a.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
                 });
             }
         });
-    }, { threshold: 0.4 });
+    }, { threshold: 0.5 });
 
     document.querySelectorAll('section').forEach(s => observer.observe(s));
 </script>
